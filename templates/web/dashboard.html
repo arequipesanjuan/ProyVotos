@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Plataforma Electoral{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Dashboard</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <!-- Info boxes -->
+        <div class="row">
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="info-box">
+                    <span class="info-box-icon bg-info elevation-1"><i class="fas fa-file-alt"></i></span>
+                    <div class="info-box-content">
+                        <span class="info-box-text">Formularios E-14</span>
+                        <span class="info-box-number">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="info-box mb-3">
+                    <span class="info-box-icon bg-danger elevation-1"><i class="fas fa-file-alt"></i></span>
+                    <div class="info-box-content">
+                        <span class="info-box-text">Formularios E-24</span>
+                        <span class="info-box-number">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="info-box mb-3">
+                    <span class="info-box-icon bg-success elevation-1"><i class="fas fa-check-circle"></i></span>
+                    <div class="info-box-content">
+                        <span class="info-box-text">Aprobados</span>
+                        <span class="info-box-number">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="info-box mb-3">
+                    <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-clock"></i></span>
+                    <div class="info-box-content">
+                        <span class="info-box-text">Pendientes</span>
+                        <span class="info-box-number">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main content -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Bienvenido, {{ user.get_full_name|default:user.username }}</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Rol: <strong>{{ user.get_rol_display }}</strong></p>
+                        {% if user.departamento %}
+                            <p>Departamento: <strong>{{ user.departamento.nombre }}</strong></p>
+                        {% endif %}
+                        {% if user.municipio %}
+                            <p>Municipio: <strong>{{ user.municipio.nombre }}</strong></p>
+                        {% endif %}
+                        {% if user.puesto %}
+                            <p>Puesto: <strong>{{ user.puesto.nombre }}</strong></p>
+                        {% endif %}
+                        
+                        <div class="mt-4">
+                            <h5>Acciones disponibles:</h5>
+                            <div class="row">
+                                {% if user.rol == 'testigo' %}
+                                <div class="col-md-4">
+                                    <div class="card card-primary">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Enviar Formularios</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <p>Sube formularios E-14 y E-24 con imágenes.</p>
+                                            <a href="#" class="btn btn-primary">Ir a Formularios</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                {% if user.rol in 'coordinador_puesto,coordinador_municipal,coordinador_departamental' %}
+                                <div class="col-md-4">
+                                    <div class="card card-success">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Verificar Formularios</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <p>Revisa y aprueba formularios enviados.</p>
+                                            <a href="#" class="btn btn-success">Ir a Verificación</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                {% if user.rol in 'coordinador_municipal,coordinador_departamental,sistemas' %}
+                                <div class="col-md-4">
+                                    <div class="card card-info">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Generar Reportes</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <p>Crea reportes y análisis de datos.</p>
+                                            <a href="#" class="btn btn-info">Ir a Reportes</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
